@@ -139,3 +139,40 @@
 .dark .bg-gradient-kenya {
   background: linear-gradient(135deg, #1a2e1a 0%, #2e1a1a 100%);
 }
+
+/* Targeted at the specific message container class */
+.chat-scroll-container {
+  /* For Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* For Chrome, Safari, and Edge */
+.chat-scroll-container::-webkit-scrollbar {
+  width: 6px; /* Slims it down significantly */
+}
+
+.chat-scroll-container::-webkit-scrollbar-track {
+  background: transparent; /* Makes the track invisible */
+}
+
+.chat-scroll-container::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1); /* Subtle white tint */
+  border-radius: 20px; /* Makes it look pill-shaped */
+}
+
+.chat-scroll-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* Slightly more visible on hover */
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-none {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
